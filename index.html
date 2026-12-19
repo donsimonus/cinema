@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Absolute cinema</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M4 12h11M11 8l4 4-4 4"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  </svg>
+
+  <header class="header">
+    <div class="header__inner">
+
+      <a class="logo" href="#">
+        <span class="logo__img"></span>
+        <span class="logo__name">Absolute cinema</span>
+      </a>
+
+      <form class="search" role="search" action="#" onsubmit="return false">
+        <svg class="icon search__icon"><use href="#i-search"/></svg>
+        <input class="search__input" type="search" placeholder="Поиск фильмов и сериалов" aria-label="Поиск">
+        <button class="icon-btn" type="button" aria-label="Фильтры">
+          <svg class="icon"><use href="#i-sliders"/></svg>
+        </button>
+      </form>
+
+      <button class="btn btn--login" type="button">
+        <svg class="icon"><use href="#i-login"/></svg>
+        <span>Войти</span>
+      </button>
+
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="section" aria-labelledby="now-title">
+      <div class="section__head">
+        <h1 class="section__title" id="now-title">Библиотека</h1>
+
+        <div class="chips" role="tablist" aria-label="Тип контента">
+          <button class="chip is-active" type="button" role="tab" aria-selected="true">Все</button>
+          <button class="chip" type="button" role="tab" aria-selected="false">Фильмы</button>
+          <button class="chip" type="button" role="tab" aria-selected="false">Сериалы</button>
+          <button class="chip" type="button" role="tab" aria-selected="false">Мультфильмы</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <a class="card__poster" href="film.html">
+            <img src="img/pf.webp" alt="Постер: Криминальное чтиво">
+            <span class="card__actions">
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В закладки"><svg class="icon"><use href="#i-bookmark"/></svg></button>
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В избранное"><svg class="icon"><use href="#i-heart"/></svg></button>
+            </span>
+          </a>
+          <div class="card__body">
+            <h2 class="card__title">Криминальное чтиво</h2>
+            <p class="card__year">1994</p>
+          </div>
+        </article>
+        <article class="card">
+          <a class="card__poster" href="#">
+            <span class="card__actions">
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В закладки"><svg class="icon"><use href="#i-bookmark"/></svg></button>
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В избранное"><svg class="icon"><use href="#i-heart"/></svg></button>
+            </span>
+          </a>
+          <div class="card__body">
+            <h2 class="card__title"></h2>
+            <p class="card__year"></p>
+          </div>
+        </article>
+        <article class="card">
+          <a class="card__poster" href="#">
+            <span class="card__actions">
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В закладки"><svg class="icon"><use href="#i-bookmark"/></svg></button>
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В избранное"><svg class="icon"><use href="#i-heart"/></svg></button>
+            </span>
+          </a>
+          <div class="card__body">
+            <h2 class="card__title"></h2>
+            <p class="card__year"></p>
+          </div>
+        </article>
+        <article class="card">
+          <a class="card__poster" href="#">
+            <span class="card__actions">
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В закладки"><svg class="icon"><use href="#i-bookmark"/></svg></button>
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В избранное"><svg class="icon"><use href="#i-heart"/></svg></button>
+            </span>
+          </a>
+          <div class="card__body">
+            <h2 class="card__title"></h2>
+            <p class="card__year"></p>
+          </div>
+        </article>
+        <article class="card">
+          <a class="card__poster" href="#">
+            <span class="card__actions">
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В закладки"><svg class="icon"><use href="#i-bookmark"/></svg></button>
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В избранное"><svg class="icon"><use href="#i-heart"/></svg></button>
+            </span>
+          </a>
+          <div class="card__body">
+            <h2 class="card__title"></h2>
+            <p class="card__year"></p>
+          </div>
+        </article>
+        <article class="card">
+          <a class="card__poster" href="#">
+            <span class="card__actions">
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В закладки"><svg class="icon"><use href="#i-bookmark"/></svg></button>
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В избранное"><svg class="icon"><use href="#i-heart"/></svg></button>
+            </span>
+          </a>
+          <div class="card__body">
+            <h2 class="card__title"></h2>
+            <p class="card__year"></p>
+          </div>
+        </article>
+        <article class="card">
+          <a class="card__poster" href="#">
+            <span class="card__actions">
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В закладки"><svg class="icon"><use href="#i-bookmark"/></svg></button>
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В избранное"><svg class="icon"><use href="#i-heart"/></svg></button>
+            </span>
+          </a>
+          <div class="card__body">
+            <h2 class="card__title"></h2>
+            <p class="card__year"></p>
+          </div>
+        </article>
+        <article class="card">
+          <a class="card__poster" href="#">
+            <span class="card__actions">
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В закладки"><svg class="icon"><use href="#i-bookmark"/></svg></button>
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В избранное"><svg class="icon"><use href="#i-heart"/></svg></button>
+            </span>
+          </a>
+          <div class="card__body">
+            <h2 class="card__title"></h2>
+            <p class="card__year"></p>
+          </div>
+        </article>
+        <article class="card">
+          <a class="card__poster" href="#">
+            <span class="card__actions">
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В закладки"><svg class="icon"><use href="#i-bookmark"/></svg></button>
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В избранное"><svg class="icon"><use href="#i-heart"/></svg></button>
+            </span>
+          </a>
+          <div class="card__body">
+            <h2 class="card__title"></h2>
+            <p class="card__year"></p>
+          </div>
+        </article>
+        <article class="card">
+          <a class="card__poster" href="#">
+            <span class="card__actions">
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В закладки"><svg class="icon"><use href="#i-bookmark"/></svg></button>
+              <button class="icon-btn icon-btn--glass" type="button" aria-label="В избранное"><svg class="icon"><use href="#i-heart"/></svg></button>
+            </span>
+          </a>
+          <div class="card__body">
+            <h2 class="card__title"></h2>
+            <p class="card__year"></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="more">
+        <button class="btn btn--ghost" type="button">Показать ещё</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Absolute cinema, 2026</p>
+  </footer>
+
+</body>
+</html>
