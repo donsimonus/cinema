@@ -1,5 +1,3 @@
-/* Страница фильма. Подключается ПОСЛЕ style.css */
-
 .film {
   display: grid;
   grid-template-columns: 400px 1fr;
@@ -18,7 +16,6 @@
 }
 .back:hover { color: var(--text); }
 
-/* ---------- левая колонка ---------- */
 .film__side { display: flex; flex-direction: column; gap: 20px; }
 
 .film__poster {
@@ -30,7 +27,6 @@
 }
 .film__poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* ---------- выбор оценки ---------- */
 .rate__scale {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
@@ -53,7 +49,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 50%;   /* обрезаем по центру: остаётся лицо */
+  object-position: 50% 50%;
   filter: grayscale(1);
   opacity: 0.3;
   transition: opacity 0.15s, filter 0.15s;
@@ -71,7 +67,6 @@
   text-shadow: 0 1px 3px #000;
 }
 
-/* подсветка: наведение (.is-hover) и выбранная оценка (.is-on) */
 .rate__btn.is-hover,
 .rate__btn.is-on { border-color: var(--red); }
 .rate__btn.is-hover img,
@@ -85,7 +80,6 @@
 }
 .rate__text b { color: var(--text); }
 
-/* ---------- правая колонка ---------- */
 .film__content { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 
 .film__title { font-size: 36px; font-weight: 700; line-height: 1.2; }
@@ -101,20 +95,6 @@
 
 .film__desc { color: var(--text-muted); }
 
-/* заглушка пока нет данных из API */
-.skeleton { display: grid; gap: 10px; }
-.skeleton span {
-  display: block;
-  height: 12px;
-  border-radius: 6px;
-  background: var(--surface-3);
-}
-.skeleton span:nth-child(1) { width: 96%; }
-.skeleton span:nth-child(2) { width: 88%; }
-.skeleton span:nth-child(3) { width: 92%; }
-.skeleton span:nth-child(4) { width: 60%; }
-
-/* ---------- отзыв ---------- */
 .review__field {
   width: 100%;
   min-height: 120px;
@@ -141,7 +121,7 @@
 .btn--primary { background: var(--red); color: #fff; }
 .btn--primary:hover { background: var(--red-hover); }
 
-.review__list { display: grid; gap: 12px; margin-top: 20px; }
+.review__list { display: grid; gap: 12px; }
 .review__item {
   padding: 14px 16px;
   background: var(--surface-2);
@@ -159,3 +139,16 @@
   .film__side { max-width: 360px; margin: 0 auto; width: 100%; }
   .review__actions { flex-direction: column; align-items: stretch; }
 }
+
+.rate__note { min-height: 1.5em; margin-top: 4px; color: var(--text-faint); font-size: 14px; }
+.is-error { color: var(--red-hover) !important; }
+
+.review__buttons { display: flex; gap: 8px; flex: none; }
+
+.review__item--own { border: 1px solid var(--red); }
+.review__head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.review__author { font-weight: 700; }
+.review__score { color: var(--red-hover); font-weight: 700; font-size: 14px; }
+.review__date { margin-left: auto; color: var(--text-faint); font-size: 13px; }
+.review__text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-muted); }
+.review__empty { color: var(--text-muted); }

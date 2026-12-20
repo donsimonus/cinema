@@ -1,14 +1,13 @@
-
 :root {
-  --bg:          #0d0d0d;   
-  --surface:     #181818;   
-  --surface-2:   #222222;  
-  --surface-3:   #2c2c2c;   
-  --border:      #303030;   
-  --text:        #f2f2f2;   
-  --text-muted:  #9a9a9a;  
-  --text-faint:  #6b6b6b;   
-  --red:         #e63946;   
+  --bg:          #0d0d0d;
+  --surface:     #181818;
+  --surface-2:   #222222;
+  --surface-3:   #2c2c2c;
+  --border:      #303030;
+  --text:        #f2f2f2;
+  --text-muted:  #9a9a9a;
+  --text-faint:  #6b6b6b;
+  --red:         #e63946;
   --red-hover:   #ff4d5a;
   --red-soft:    rgba(230, 57, 70, 0.14);
 
@@ -20,12 +19,13 @@
   --gap: 20px;
 }
 
-
 *,
 *::before,
 *::after { box-sizing: border-box; }
 
 html { color-scheme: dark; }
+
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -51,7 +51,6 @@ button { cursor: pointer; }
   outline-offset: 2px;
 }
 
-
 .icon {
   width: 20px;
   height: 20px;
@@ -62,7 +61,6 @@ button { cursor: pointer; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-
 
 .header {
   position: sticky;
@@ -83,7 +81,6 @@ button { cursor: pointer; }
   padding: 0 24px;
 }
 
-
 .logo {
   display: flex;
   align-items: center;
@@ -93,17 +90,6 @@ button { cursor: pointer; }
   font-size: 18px;
   letter-spacing: 0.2px;
 }
-
-.logo__mark {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-s);
-  background: var(--red);
-  color: #fff;
-}
-
 
 .search {
   display: flex;
@@ -138,6 +124,7 @@ button { cursor: pointer; }
 
 .search__input::placeholder { color: var(--text-faint); }
 
+.search__submit:hover { background: var(--red); color: #fff; }
 
 .btn {
   display: inline-flex;
@@ -166,7 +153,6 @@ button { cursor: pointer; }
 }
 .btn--ghost:hover { border-color: var(--red); color: var(--red-hover); }
 
-
 .icon-btn {
   display: grid;
   place-items: center;
@@ -182,7 +168,6 @@ button { cursor: pointer; }
 }
 .icon-btn:hover { background: var(--surface-3); color: var(--text); }
 
-
 .icon-btn--glass {
   width: 34px;
   height: 34px;
@@ -192,6 +177,29 @@ button { cursor: pointer; }
 }
 .icon-btn--glass:hover { background: var(--red); color: #fff; }
 
+.card__save.is-on { background: var(--red); color: #fff; }
+.card__save.is-on .icon { fill: currentColor; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 100;
+  max-width: calc(100% - 32px);
+  padding: 12px 20px;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  color: var(--text);
+  font-size: 15px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
+.toast.is-error { border-color: var(--red); }
 
 .main {
   max-width: 1480px;
@@ -213,7 +221,6 @@ button { cursor: pointer; }
   font-weight: 700;
   line-height: 1.2;
 }
-
 
 .chips {
   display: flex;
@@ -239,7 +246,6 @@ button { cursor: pointer; }
   color: var(--text);
 }
 
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -256,7 +262,6 @@ button { cursor: pointer; }
   transition: border-color 0.15s;
 }
 .card:hover { border-color: #4a4a4a; }
-
 
 .card__poster {
   position: relative;
@@ -285,7 +290,6 @@ button { cursor: pointer; }
   background: linear-gradient(160deg, #343434 0%, #202020 50%, #0f0f0f 100%);
 }
 
-
 .card__actions {
   position: absolute;
   top: 10px;
@@ -293,7 +297,6 @@ button { cursor: pointer; }
   display: flex;
   gap: 6px;
 }
-
 
 .card__body {
   display: flex;
@@ -317,7 +320,6 @@ button { cursor: pointer; }
   color: var(--text-muted);
   font-size: 15px;
 }
-
 
 .ratings {
   display: flex;
@@ -346,19 +348,16 @@ button { cursor: pointer; }
 }
 
 .badge b {
-  color: var(--text-faint);   
+  color: var(--text-faint);
   font-weight: 600;
 }
-
 
 .badge--kp   { border-color: rgba(230, 57, 70, 0.35); color: #e8a0a5; }
 .badge--kp .icon { color: var(--red); }
 .badge--imdb { color: #d6d6d6; }
 .badge--tmdb { color: var(--text-muted); }
 
-
 .badge--set b { color: var(--text); }
-
 
 .more {
   display: flex;
@@ -379,10 +378,8 @@ button { cursor: pointer; }
   font-size: 14px;
 }
 
-
 @media (max-width: 900px) {
   .header__inner { gap: 12px; padding: 0 16px; }
-  .logo__text { display: none; }
   .search { margin: 0; max-width: none; }
   .main { padding: 24px 16px 40px; }
   .section__title { font-size: 24px; }

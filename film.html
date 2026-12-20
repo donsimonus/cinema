@@ -3,18 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Криминальное чтиво — Absolute cinema</title>
+  <title>Absolute cinema</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="film.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/pages/film.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/core/tmdb.js"></script>
+  <script type="module" src="js/core/auth.js"></script>
+  <script type="module" src="js/pages/film-user.js"></script>
+  <script defer src="js/pages/film.js"></script>
 </head>
 <body>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
-    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-login" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M4 12h11M11 8l4 4-4 4"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   </svg>
@@ -25,11 +31,11 @@
         <span class="logo__text">Absolute cinema</span>
       </a>
 
-      <form class="search" role="search" action="#" onsubmit="return false">
+      <form class="search" role="search" action="index.html" method="get">
         <svg class="icon search__icon"><use href="#i-search"/></svg>
-        <input class="search__input" type="search" placeholder="Поиск фильмов и сериалов" aria-label="Поиск">
-        <button class="icon-btn" type="button" aria-label="Фильтры">
-          <svg class="icon"><use href="#i-sliders"/></svg>
+        <input class="search__input" type="search" name="q" placeholder="Поиск фильмов и сериалов" aria-label="Поиск">
+        <button class="icon-btn search__submit" type="submit" aria-label="Найти">
+          <svg class="icon"><use href="#i-arrow"/></svg>
         </button>
       </form>
 
@@ -48,43 +54,44 @@
 
     <div class="film">
 
-      <!-- левая колонка: постер + оценки -->
       <aside class="film__side">
         <div class="film__poster">
-          <img src="img/pf.webp" alt="Постер: Криминальное чтиво">
+          <img id="film-poster" alt="">
         </div>
 
         <div class="rate">
           <div class="rate__scale" id="rate" role="radiogroup" aria-label="Ваша оценка от 1 до 10"></div>
           <p class="rate__text">Оценки: <b id="rate-value">0</b> из 10</p>
+          <p class="rate__note" id="rate-hint" role="status"></p>
         </div>
       </aside>
 
-      <!-- правая колонка: описание + отзыв -->
       <div class="film__content">
         <div>
-          <h1 class="film__title" id="film-title">Криминальное чтиво</h1>
-          <p class="film__meta" id="film-meta">1994</p>
+          <h1 class="film__title" id="film-title"></h1>
+          <p class="film__meta" id="film-meta"></p>
         </div>
 
         <section class="panel" aria-labelledby="desc-title">
           <h2 class="panel__title" id="desc-title">Описание</h2>
-          <!-- TODO: сюда будет подставляться описание, полученное через API -->
-          <div class="film__desc" id="film-desc">
-            <div class="skeleton" aria-label="Описание загружается">
-              <span></span><span></span><span></span><span></span>
-            </div>
-          </div>
+          <p class="film__desc" id="film-desc"></p>
         </section>
 
         <section class="panel" aria-labelledby="review-title">
           <h2 class="panel__title" id="review-title">Свой отзыв</h2>
-          <textarea class="review__field" id="review-text" placeholder="Напишите, что вы думаете о фильме…" aria-label="Текст отзыва"></textarea>
+          <textarea class="review__field" id="review-text" maxlength="5000" placeholder="Напишите, что вы думаете о фильме…" aria-label="Текст отзыва"></textarea>
           <div class="review__actions">
-            <span class="review__hint">Отзыв пока сохраняется только на странице</span>
-            <button class="btn btn--primary" id="review-send" type="button">Отправить</button>
+            <span class="review__hint" id="review-hint" role="status"></span>
+            <span class="review__buttons">
+              <button class="btn btn--ghost" id="review-delete" type="button" hidden>Удалить</button>
+              <button class="btn btn--primary" id="review-send" type="button">Отправить</button>
+            </span>
           </div>
-          <div class="review__list" id="review-list"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="reviews-title">
+          <h2 class="panel__title" id="reviews-title">Отзывы зрителей</h2>
+          <div class="review__list" id="reviews-list"></div>
         </section>
       </div>
 
@@ -93,59 +100,7 @@
 
   <footer class="footer">
     <p>Absolute cinema, 2026</p>
+    <p>Данные и постеры: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </footer>
-
-  <script>
-    // ----- оценки: 10 картинок вместо звёзд -----
-    const scale = document.getElementById('rate');
-    const valueEl = document.getElementById('rate-value');
-    let rating = 0;
-
-    for (let i = 1; i <= 10; i++) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'rate__btn';
-      b.dataset.v = i;
-      b.setAttribute('role', 'radio');
-      b.setAttribute('aria-label', 'Оценка ' + i);
-      b.innerHTML = '<img src="img/CINEMA-2x.png" alt=""><span class="rate__num">' + i + '</span>';
-      scale.appendChild(b);
-    }
-    const btns = [...scale.children];
-
-    function paint(cls, n) {
-      btns.forEach(b => b.classList.toggle(cls, +b.dataset.v <= n));
-    }
-    scale.addEventListener('mouseover', e => {
-      const b = e.target.closest('.rate__btn');
-      if (b) paint('is-hover', +b.dataset.v);
-    });
-    scale.addEventListener('mouseleave', () => paint('is-hover', 0));
-    scale.addEventListener('click', e => {
-      const b = e.target.closest('.rate__btn');
-      if (!b) return;
-      rating = +b.dataset.v === rating ? 0 : +b.dataset.v;   // повторный клик сбрасывает
-      valueEl.textContent = rating;
-      paint('is-on', rating);
-      btns.forEach(x => x.setAttribute('aria-checked', +x.dataset.v === rating));
-    });
-
-    // ----- отзыв (временно, без сервера) -----
-    const field = document.getElementById('review-text');
-    const list  = document.getElementById('review-list');
-    document.getElementById('review-send').addEventListener('click', () => {
-      const text = field.value.trim();
-      if (!text) return;
-      const item = document.createElement('div');
-      item.className = 'review__item';
-      const meta = document.createElement('small');
-      meta.textContent = 'Вы' + (rating ? ' · оценка ' + rating + '/10' : '');
-      const p = document.createElement('p');
-      p.textContent = text;
-      item.append(meta, p);
-      list.prepend(item);
-      field.value = '';
-    });
-  </script>
 </body>
 </html>
