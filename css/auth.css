@@ -117,9 +117,11 @@
 .auth-link:hover { text-decoration: underline; }
 
 @media (max-width: 600px) {
-  .auth__name { max-width: 90px; font-size: 14px; }
-  .auth__logout { width: 36px; padding: 0; }
+  .auth__name { grid-area: name; justify-self: end; max-width: 100%; margin: 0; font-size: 14px; }
+  .auth__logout { width: 40px; height: 40px; padding: 0; }
   .auth__logout span { display: none; }
-  .auth-dialog { padding: 24px 20px 22px; }
-  .auth-title { font-size: 22px; }
+  .auth-dialog { padding: 24px 18px 20px; }
+  .auth-title { margin: 0 32px 18px; font-size: 21px; }
+  .auth-or { margin: 16px 0; }
+  .auth-switch { margin-top: 18px; }
 }

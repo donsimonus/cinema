@@ -71,7 +71,9 @@
 .rate__btn.is-on { border-color: var(--red); }
 .rate__btn.is-hover img,
 .rate__btn.is-on img { opacity: 1; filter: none; }
-.rate__btn:hover { transform: translateY(-2px); }
+@media (hover: hover) {
+  .rate__btn:hover { transform: translateY(-2px); }
+}
 
 .rate__text {
   margin-top: 12px;
@@ -135,9 +137,19 @@
 }
 
 @media (max-width: 600px) {
-  .film { grid-template-columns: 1fr; }
-  .film__side { max-width: 360px; margin: 0 auto; width: 100%; }
+  .back { margin-bottom: 14px; }
+  .film { grid-template-columns: 1fr; gap: 20px; }
+  .film__side { gap: 16px; }
+  .film__poster { width: min(240px, 64vw); margin: 0 auto; }
+  .rate__scale { gap: 3px; }
+  .rate__num { font-size: 11px; }
+  .film__content { gap: 16px; }
+  .film__title { font-size: 24px; }
+  .panel { padding: 16px; border-radius: var(--radius-m); }
+  .panel__title { font-size: 17px; }
   .review__actions { flex-direction: column; align-items: stretch; }
+  .review__buttons .btn { flex: 1; }
+  .review__head { flex-wrap: wrap; gap: 4px 10px; }
 }
 
 .rate__note { min-height: 1.5em; margin-top: 4px; color: var(--text-faint); font-size: 14px; }
